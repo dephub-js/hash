@@ -7,7 +7,6 @@
   "main": "dist/index.js",
   "scripts": {
     "prepublishOnly": "pnpm check && pnpm test && pnpm build",
-    "release": "pnpm publish",
     "docs": "lineo md 'src/**/*.ts' --outFile code.md --outDir temp",
     "test": "node --test",
     "check": "pnpm fmt && pnpm lint && pnpm check-types",
@@ -17,8 +16,7 @@
     "clean": "rm -rf dist .layer",
     "prepack": "pnpm check && pnpm build",
     "pack": "pnpm pack",
-    "build": "vite build",
-    "dev": "vite build -w --mode development"
+    "build": "tsb build"
   },
   "keywords": [
     "hash",
@@ -54,16 +52,13 @@
     "access": "public"
   },
   "devDependencies": {
-    "@dephub/eslint-ts": "^1.0.5",
-    "@dephub/glob": "^1.0.2",
-    "@dephub/path": "^2.0.0",
-    "@dephub/schema": "^1.0.0",
-    "@types/node": "^26.6.6",
-    "eslint": "^10.15.0",
-    "prettier": "^3.10.1",
-    "typescript": "6.0.3",
-    "vite": "^8.3.8",
-    "vite-plugin-dts": "^5.1.2"
+    "@dephub/eslint-ts": "^1.1.1",
+    "@dephub/schema": "^1.0.3",
+    "@dephub/tsb": "^1.0.4",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "6.0.3"
   },
   "imports": {
     "#/*": "./src/*"
